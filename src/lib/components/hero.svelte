@@ -15,29 +15,24 @@
 		<span class="text-3xl md:text-4xl lg:text-5xl" style="color: #1a1560; opacity: 0.9;">UCLA&nbsp;·&nbsp;Jan 16–17, 2027</span>
 	</div>
 
-	<div class="flex flex-col items-center gap-4">
-		<a
-			href="https://forms.gle/okVWdD28y26edwbP9"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="px-8 py-4 text-xl lg:text-2xl font-montserrat_alternates_bold text-white transition-all duration-300 hover:scale-105"
-			style="
-				background:#D4AF37;
-				border-radius:999px;
-				box-shadow: 0 8px 20px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.2);
-			"
-		>
-			Fill Out Our Early Interest Form →
-		</a>
+	<div
+		id="application"
+		class="w-full max-w-4xl mx-auto px-5 py-16 flex flex-col items-center gap-6"
+	>
+		<h2 class="text-4xl font-milonga text-white text-center">
+			Apply to QWER Hacks 2027!
+		</h2>
 
-		<p
-			class="text-center text-lg lg:text-xl font-montserrat_alternates"
-			style="color: #1a1560; opacity: 0.9;"
+		<iframe
+			src="https://docs.google.com/forms/d/e/1FAIpQLSf28hGnPQXXdS9SxAcyuvui0jJc4sKNYvJnNaLvi1ubBe1yrA/viewform?embedded=true"
+			width="100%"
+			height="2072"
+			title="QWER Hacks 2027 Application Form"
+			style="border: none; border-radius: 16px;"
 		>
-			Get updates about QWER Hacks 2027, applications, and announcements.
-		</p>
+			Loading…
+		</iframe>
 	</div>
-
 	<span
 		class="text-center text-2xl lg:text-3xl font-montserrat_alternates_bold inline-block leading-relaxed"
 		style="color: #1a1560; opacity: 0.9;"
