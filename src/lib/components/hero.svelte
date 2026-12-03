@@ -14,7 +14,7 @@
 		<span class="text-6xl md:text-7xl lg:text-8xl text-white qwer-title" style="text-shadow: 0 10px 30px rgba(0,0,0,0.45), 0 3px 8px rgba(34,34,34,0.2);"> ݁₊⊹.QWER Hacks.₊⊹</span>
 		<span class="text-3xl md:text-4xl lg:text-5xl" style="color: #1a1560; opacity: 0.9;">UCLA&nbsp;·&nbsp;Jan 16–17, 2027</span>
 	</div>
-
+ 
 	<div
 		id="application"
 		class="w-full max-w-4xl mx-auto px-5 py-16 flex flex-col items-center gap-6"
