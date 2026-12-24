@@ -125,6 +125,37 @@
 
 </section>
 
+<!-- APPLY SECTION -->
+<section id="apply" class="apply-section">
+
+    <!-- Apply background image -->
+    <img
+        class="apply-background"
+        src="/apply/assets/apply_bg.png"
+        alt=""
+    />
+
+    <!-- Apply heading -->
+    <h2 class="apply-title">
+        Apply Now
+    </h2>
+
+    <!-- Google Form -->
+    <div class="form-container">
+
+        <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSf28hGnPQXXdS9SxAcyuvui0jJc4sKNYvJnNaLvi1ubBe1yrA/viewform?embedded=true"
+            title="QWER Hacks Application Form"
+            width="100%"
+            height="700"
+            frameborder="0"
+        >
+            Loading…
+        </iframe>
+
+    </div>
+
+</section>
 
 <style>
 
@@ -135,6 +166,7 @@
 		padding: 0;
 
 		width: 100%;
+		min-height: 100%;
 
 		background: #246833;
 	}
@@ -728,6 +760,224 @@
 		.about-stars-two {
 			animation: none;
 		}
+	}
+
+	/* apply section */
+
+	.apply-section {
+		position: relative;
+
+		width: 100%;
+
+		min-height: 530px;
+
+		margin: 0;
+		padding: 15px 0 90px;
+
+		box-sizing: border-box;
+
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		overflow: hidden;
+
+		background: #064513;
+
+		line-height: normal;
+	}
+
+
+	/* Apply background image */
+
+	.apply-background {
+		position: absolute;
+
+		top: 0;
+		left: 0;
+
+		width: 100%;
+		height: 100%;
+
+		object-fit: cover;
+		object-position: top center;
+
+		z-index: 0;
+
+		pointer-events: none;
+	}
+
+
+	/* Apply heading */
+
+	.apply-title {
+		position: relative;
+
+		margin: 0 0 35px;
+
+		font-family: 'Aladin', serif;
+
+		font-size: clamp(40px, 5vw, 85px);
+
+		font-weight: 400;
+
+		color: #fff0c9;
+
+		text-align: center;
+
+		z-index: 2;
+	}
+
+
+	/* Google Form */
+
+	.form-container {
+		position: relative;
+		width: 62%;
+		max-width: 700px;
+		background: transparent;
+		z-index: 2;
+		border-radius: 12px;
+		overflow: hidden;
+	}
+
+	.form-container iframe {
+		display: block;
+
+		width: 100%;
+		height: 700px;
+
+		border: none;
+	}
+
+
+	/* Tablet */
+
+	@media (max-width: 900px) {
+
+		.apply-title {
+			font-size: 6vw;
+		}
+
+		.form-container {
+			width: 70%;
+		}
+
+	}
+
+
+	/* Mobile */
+
+	@media (max-width: 600px) {
+
+		.apply-section {
+			padding-top: 15px;
+			padding-bottom: 60px;
+		}
+
+		.apply-title {
+			font-size: 9vw;
+			margin-bottom: 25px;
+		}
+
+		.form-container {
+			width: 82%;
+		}
+
+		.form-container iframe {
+			height: 700px;
+		}
+
+	}
+
+
+	/* Decorative stars */
+
+	.apply-stars {
+		position: absolute;
+
+		top: 25px;
+		left: 12%;
+
+		width: 65px;
+		height: auto;
+
+		pointer-events: none;
+
+		z-index: 2;
+
+		animation: aboutStarPulse 2.6s ease-in-out infinite;
+	}
+
+
+	.apply-stars-two {
+		position: absolute;
+
+		top: 45px;
+		right: 30%;
+
+		width: 55px;
+		height: auto;
+
+		pointer-events: none;
+
+		z-index: 2;
+
+		animation: aboutStarTwoPulse 2.8s ease-in-out infinite;
+	}
+
+
+	/* Tablet */
+
+	@media (max-width: 900px) {
+
+		.apply-section {
+			padding-top: 15px;
+		}
+
+		.apply-title {
+			font-size: 6vw;
+		}
+
+		.form-container {
+			width: 70%;
+		}
+
+	}
+
+
+	/* Mobile */
+
+	@media (max-width: 600px) {
+
+		.apply-section {
+			padding-top: 15px;
+			padding-bottom: 60px;
+		}
+
+		.apply-title {
+			font-size: 9vw;
+			margin-bottom: 25px;
+		}
+
+		.form-container {
+			width: 82%;
+		}
+
+		.form-container iframe {
+			height: 700px;
+		}
+
+		.apply-stars {
+			width: 40px;
+			left: 5%;
+		}
+
+		.apply-stars-two {
+			width: 35px;
+			right: 12%;
+		}
+
 	}
 
 </style>
