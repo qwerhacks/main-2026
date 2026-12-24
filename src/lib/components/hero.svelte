@@ -1,90 +1,733 @@
-<script lang="ts">
-	import Email from './email.svelte';
+<script>
+	import { onMount } from 'svelte';
+
+	let daysLeft = 0;
+
+	// updates the countdown based on the hackathon date
+	function updateCountdown() {
+		const eventDate = new Date('2027-01-16T00:00:00');
+		const now = new Date();
+
+		const difference = eventDate.getTime() - now.getTime();
+
+		daysLeft = Math.max(
+			0,
+			Math.ceil(difference / (1000 * 60 * 60 * 24))
+		);
+	}
+
+	// update countdown when page loads
+	onMount(() => {
+		updateCountdown();
+
+		const timer = setInterval(updateCountdown, 60000);
+
+		return () => clearInterval(timer);
+	});
 </script>
 
-<div class="mt-auto" />
 
-<div
-	class="hero-card flex flex-col justify-center items-center gap-8 p-10 md:p-14 rounded-3xl w-max lg:w-[60%] max-w-[95vw] md:max-w-[70vw]"
->
-	<!-- Logo from 2023 commented out for now; replaced with plain heading text -->
-	<div
-		class="text-center font-milonga tracking-wide flex flex-col items-center gap-5 md:gap-6"
-	>
-		<span class="text-6xl md:text-7xl lg:text-8xl text-white qwer-title" style="text-shadow: 0 10px 30px rgba(0,0,0,0.45), 0 3px 8px rgba(34,34,34,0.2);"> ݁₊⊹.QWER Hacks.₊⊹</span>
-		<span class="text-3xl md:text-4xl lg:text-5xl" style="color: #1a1560; opacity: 0.9;">UCLA&nbsp;·&nbsp;Jan 16–17, 2027</span>
+<svelte:head>
+	<!-- fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+
+	<link
+		rel="preconnect"
+		href="https://fonts.gstatic.com"
+		crossorigin="anonymous"
+	/>
+
+	<link
+		href="https://fonts.googleapis.com/css2?family=Aladin&family=Averia+Serif+Libre:wght@400;700&display=swap"
+		rel="stylesheet"
+	/>
+</svelte:head>
+
+
+<section class="hero">
+
+	<!-- background -->
+	<img
+		class="landing-image"
+		src="/landing/assets/landingaboutpage.png"
+		alt="QWER Hacks landing page"
+	/>
+
+
+	<!-- header -->
+	<!-- TODO: connect these to the correct sections/pages -->
+	<nav class="hero-nav">
+		<a href="/">Home</a>
+		<a href="#faq">FAQ</a>
+		<a href="#sponsors">Sponsors</a>
+		<a href="#apply">Apply</a>
+	</nav>
+
+
+	<!-- title and date -->
+	<div class="title-wrapper">
+
+		<h1 class="title title-shadow">
+			QWER Hacks
+		</h1>
+
+		<h1 class="title title-main">
+			QWER Hacks
+		</h1>
+
+		<p class="date">
+			Jan 16–17, 2027
+		</p>
+
 	</div>
- 
-	<div
-		id="application"
-		class="w-full max-w-4xl mx-auto px-5 py-16 flex flex-col items-center gap-6"
-	>
-		<h2 class="text-4xl font-milonga text-white text-center">
-			Apply to QWER Hacks 2027!
-		</h2>
 
-		<iframe
-			src="https://docs.google.com/forms/d/e/1FAIpQLSf28hGnPQXXdS9SxAcyuvui0jJc4sKNYvJnNaLvi1ubBe1yrA/viewform?embedded=true"
-			width="100%"
-			height="2072"
-			title="QWER Hacks 2027 Application Form"
-			style="border: none; border-radius: 16px;"
-		>
-			Loading…
-		</iframe>
+
+	<!-- landing page stars -->
+	<img
+		class="castle-stars"
+		src="/landing/assets/castletitlestars.png"
+		alt=""
+	/>
+
+	<img
+		class="title-stars"
+		src="/landing/assets/titlestars.png"
+		alt=""
+	/>
+
+
+	<!-- about page stars -->
+	<img
+		class="about-stars"
+		src="/landing/assets/aboutstar1.png"
+		alt=""
+	/>
+
+	<img
+		class="about-stars-two"
+		src="/landing/assets/aboutstar2.png"
+		alt=""
+	/>
+
+
+	<!-- countdown -->
+	<div class="countdown">
+
+		<div class="count-number">
+			{daysLeft}
+		</div>
+
+		<div class="count-label">
+			DAYS LEFT
+		</div>
+
 	</div>
-	<span
-		class="text-center text-2xl lg:text-3xl font-montserrat_alternates_bold inline-block leading-relaxed"
-		style="color: #1a1560; opacity: 0.9;"
-		>the lgbtqia community? <wbr />at MY hackathon???<br /><br />it's more likely than you think.</span
-	>
-	<a
-		href="http://mlh.io/code-of-conduct"
-		class="underline underline-offset-4 font-montserrat_alternates_bold text-xl text-[#1a1560] opacity-80 transition-opacity duration-300 hover:opacity-100"
-		>MLH Code of Conduct</a
-	>
-</div>
 
-<!--2024's sponsorship form-->
-<div
-	class="mt-auto max-w-prose text-center py-5 px-5 text-white font-montserrat_alternates text-2xl lg:text-3xl"
->
-	<!--Interested in helping us make this event happen? <a href="https://drive.google.com/file/d/1bEVtQlb4Yw58R0a8gH0P0BWTpXJEpXQC/view" class="underline text-sky-light">Check out our sponsorship packet</a>!>-->
-</div>
+</section>
+
 
 <style>
-	.hero-card {
-		background: rgba(255, 255, 255, 0.12);
-		backdrop-filter: blur(14px) saturate(120%);
-		-webkit-backdrop-filter: blur(14px) saturate(120%);
-		border: 1px solid rgba(255, 255, 255, 0.25);
-		box-shadow: 0 20px 60px rgba(10, 55, 161, 0.25), 0 4px 12px rgba(0, 0, 0, 0.15);
+
+	/* basic page setup */
+	:global(html),
+	:global(body) {
+		margin: 0;
+		padding: 0;
+
+		width: 100%;
+
+		background: #246833;
 	}
 
-	.qwer-title {
-		cursor: pointer;
+	:global(body) {
+		overflow-x: hidden;
+	}
+
+
+	/* main hero section */
+	.hero {
 		position: relative;
-		transition: transform 0.3s ease, text-shadow 0.3s ease;
+
+		width: 100%;
+
+		margin: 0;
+		padding: 0;
+
+		line-height: 0;
+
+		background: #246833;
+
+		overflow: hidden;
 	}
 
-	.qwer-title:hover {
-		transform: scale(1.05);
-		text-shadow: 0 10px 40px rgba(255,255,255,0.6), 0 3px 8px rgba(255,255,255,0.4);
-		animation: sparkle-glow 1.5s ease-in-out infinite;
+
+	/* background image */
+	.landing-image {
+		display: block;
+
+		width: 100%;
+		height: auto;
+
+		margin: 0;
+		padding: 0;
 	}
 
-	@keyframes sparkle-glow {
-		0%, 100% {
-			filter: brightness(1) drop-shadow(0 0 5px rgba(255,255,255,0.3));
+
+	/* header */
+	.hero-nav {
+		position: absolute;
+
+		top: 1.7%;
+		right: 10%;
+
+		display: flex;
+		align-items: center;
+
+		gap: 2vw;
+
+		z-index: 20;
+
+		line-height: normal;
+	}
+
+	.hero-nav a {
+		font-family: 'Averia Serif Libre', serif;
+
+		font-size: clamp(18px, 1.7vw, 34px);
+
+		font-weight: 700;
+
+		color: #ffffff;
+
+		text-decoration: none;
+
+		white-space: nowrap;
+
+		transition: transform 0.2s ease;
+	}
+
+	.hero-nav a:hover {
+		transform: scale(1.06);
+	}
+
+
+	/* title and date positioning */
+	.title-wrapper {
+		position: absolute;
+
+		top: 6.7%;
+		left: 6.2%;
+
+		width: 58%;
+
+		line-height: normal;
+
+		z-index: 10;
+	}
+
+
+	/* main title */
+	.title {
+		margin: 0;
+
+		font-family: 'Aladin', serif;
+
+		font-size: clamp(84px, 10vw, 195px);
+
+		font-weight: 400;
+
+		white-space: nowrap;
+
+		line-height: 0.88;
+
+		letter-spacing: 0;
+
+		-webkit-text-stroke: 0;
+
+		text-shadow: none;
+	}
+
+
+	/* blue shadow behind title */
+	.title-shadow {
+		position: absolute;
+
+		top: 7px;
+		left: 9px;
+
+		color: #197db9;
+
+		-webkit-text-stroke: 0;
+
+		text-shadow: none;
+
+		z-index: 0;
+	}
+
+
+	/* white title on top */
+	.title-main {
+		position: relative;
+
+		color: #ffffff;
+
+		-webkit-text-stroke: 0;
+
+		text-shadow: none;
+
+		z-index: 1;
+	}
+
+
+	/* event date */
+	.date {
+		position: relative;
+
+		margin: 4% 0 0 0;
+
+		width: 100%;
+
+		text-align: center;
+
+		font-family: 'Averia Serif Libre', serif;
+
+		font-size: clamp(34px, 3.6vw, 72px);
+
+		font-weight: 700;
+
+		color: #ffffff;
+
+		line-height: 1;
+
+		white-space: nowrap;
+
+		z-index: 2;
+	}
+
+
+	/* stars around castle/title */
+	.castle-stars {
+		position: absolute;
+
+		top: 13.2%;
+		left: 7.2%;
+
+		width: 68%;
+		height: auto;
+
+		z-index: 8;
+
+		pointer-events: none;
+		user-select: none;
+
+		transform-origin: center center;
+
+		animation:
+			castleStarPulse 2.4s ease-in-out infinite;
+	}
+
+
+	/* stars near main title */
+	.title-stars {
+		position: absolute;
+
+		top: 3.8%;
+		left: 3.8%;
+
+		width: 55%;
+		height: auto;
+
+		z-index: 9;
+
+		pointer-events: none;
+		user-select: none;
+
+		transform-origin: center center;
+
+		animation:
+			titleStarPulse 2.8s ease-in-out infinite;
+
+		animation-delay: -0.8s;
+	}
+
+
+	/* first set of stars in about section */
+	.about-stars {
+		position: absolute;
+
+		top: 58.5%;
+		left: 14.5%;
+
+		width: 67%;
+		height: auto;
+
+		z-index: 9;
+
+		pointer-events: none;
+		user-select: none;
+
+		transform-origin: center center;
+
+		animation:
+			aboutStarPulse 2.6s ease-in-out infinite;
+
+		animation-delay: -1.1s;
+	}
+
+
+	/* second set of stars in about section */
+	.about-stars-two {
+		position: absolute;
+
+		top: 57%;
+		left: 18%;
+
+		width: 63%;
+		height: auto;
+
+		z-index: 9;
+
+		pointer-events: none;
+		user-select: none;
+
+		transform-origin: center center;
+
+		animation:
+			aboutStarTwoPulse 2.8s ease-in-out infinite;
+
+		animation-delay: -0.6s;
+	}
+
+
+	/* subtle star twinkling */
+	@keyframes castleStarPulse {
+
+		0% {
+			transform: scale(1);
 		}
-		25% {
-			filter: brightness(1.15) drop-shadow(0 0 15px rgba(255,255,255,0.6));
-		}
+
 		50% {
-			filter: brightness(1.1) drop-shadow(0 0 20px rgba(255,255,255,0.5));
+			transform: scale(1.018);
 		}
-		75% {
-			filter: brightness(1.15) drop-shadow(0 0 15px rgba(255,255,255,0.6));
+
+		100% {
+			transform: scale(1);
 		}
 	}
+
+
+	@keyframes titleStarPulse {
+
+		0% {
+			transform: scale(1);
+		}
+
+		50% {
+			transform: scale(1.018);
+		}
+
+		100% {
+			transform: scale(1);
+		}
+	}
+
+
+	@keyframes aboutStarPulse {
+
+		0% {
+			transform: scale(1);
+		}
+
+		50% {
+			transform: scale(1.025);
+		}
+
+		100% {
+			transform: scale(1);
+		}
+	}
+
+
+	@keyframes aboutStarTwoPulse {
+
+		0% {
+			transform: scale(1);
+		}
+
+		50% {
+			transform: scale(1.025);
+		}
+
+		100% {
+			transform: scale(1);
+		}
+	}
+
+
+	/* countdown inside wreath */
+	.countdown {
+		position: absolute;
+
+		top: 11.8%;
+		right: 8.25%;
+
+		width: 11%;
+
+		display: flex;
+
+		flex-direction: column;
+
+		align-items: center;
+
+		justify-content: center;
+
+		color: #ffffff;
+
+		line-height: normal;
+
+		z-index: 10;
+
+		transform: rotate(4deg);
+	}
+
+
+	.count-number {
+		font-family: 'Aladin', serif;
+
+		font-size: clamp(55px, 5.8vw, 115px);
+
+		font-weight: 400;
+
+		line-height: 0.8;
+
+		color: #ffffff;
+	}
+
+
+	.count-label {
+		margin-top: 12%;
+
+		font-family: 'Averia Serif Libre', serif;
+
+		font-size: clamp(10px, 0.9vw, 18px);
+
+		font-weight: 700;
+
+		letter-spacing: 0.04em;
+
+		white-space: nowrap;
+
+		color: #ffffff;
+	}
+
+
+	/* tablet adjustments */
+	@media (max-width: 900px) {
+
+		.hero-nav {
+			top: 1.7%;
+			right: 10%;
+
+			gap: 2vw;
+		}
+
+		.hero-nav a {
+			font-size: 1.7vw;
+		}
+
+
+		.title-wrapper {
+			top: 6.7%;
+			left: 6.2%;
+
+			width: 60%;
+		}
+
+
+		.title {
+			font-size: 10vw;
+		}
+
+
+		.title-shadow {
+			top: 4px;
+			left: 5px;
+		}
+
+
+		.date {
+			margin-top: 4%;
+			margin-left: 0;
+
+			width: 100%;
+
+			text-align: center;
+
+			font-size: 3.6vw;
+		}
+
+
+		.castle-stars {
+			top: 13.2%;
+			left: 7.2%;
+
+			width: 68%;
+		}
+
+
+		.title-stars {
+			top: 3.8%;
+			left: 3.8%;
+
+			width: 55%;
+		}
+
+
+		.about-stars {
+			top: 58.5%;
+			left: 14.5%;
+
+			width: 67%;
+		}
+
+
+		.about-stars-two {
+			top: 57%;
+			left: 18%;
+
+			width: 63%;
+		}
+
+
+		.countdown {
+			top: 11.8%;
+			right: 8.25%;
+
+			width: 11%;
+		}
+
+
+		.count-number {
+			font-size: 5.8vw;
+		}
+
+
+		.count-label {
+			margin-top: 12%;
+
+			font-size: 0.9vw;
+		}
+	}
+
+
+	/* mobile adjustments */
+	@media (max-width: 600px) {
+
+		.hero-nav {
+			top: 1.7%;
+			right: 10%;
+
+			gap: 2vw;
+		}
+
+		.hero-nav a {
+			font-size: 2.2vw;
+		}
+
+
+		.title-wrapper {
+			top: 6.5%;
+			left: 6.2%;
+
+			width: 62%;
+		}
+
+
+		.title {
+			font-size: 10vw;
+		}
+
+
+		.title-shadow {
+			top: 2px;
+			left: 3px;
+		}
+
+
+		.date {
+			margin-top: 4%;
+			margin-left: 0;
+
+			width: 100%;
+
+			text-align: center;
+
+			font-size: 3.7vw;
+		}
+
+
+		.castle-stars {
+			top: 13.2%;
+			left: 7.2%;
+
+			width: 68%;
+		}
+
+
+		.title-stars {
+			top: 3.8%;
+			left: 3.8%;
+
+			width: 55%;
+		}
+
+
+		.about-stars {
+			top: 58.5%;
+			left: 14.5%;
+
+			width: 67%;
+		}
+
+
+		.about-stars-two {
+			top: 57%;
+			left: 18%;
+
+			width: 63%;
+		}
+
+
+		.countdown {
+			top: 11.8%;
+			right: 8.25%;
+
+			width: 11%;
+		}
+
+
+		.count-number {
+			font-size: 5.8vw;
+		}
+
+
+		.count-label {
+			margin-top: 12%;
+
+			font-size: 0.9vw;
+		}
+	}
+
+
+	/* don't animate stars if reduced motion is turned on */
+	@media (prefers-reduced-motion: reduce) {
+
+		.title-stars,
+		.castle-stars,
+		.about-stars,
+		.about-stars-two {
+			animation: none;
+		}
+	}
+
 </style>
