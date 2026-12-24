@@ -24,7 +24,7 @@
 
 	<div
 		id="content"
-		class="z-10 flex flex-col items-center justify-center w-screen min-h-screen py-16"
+		class="z-10 flex flex-col items-center justify-center w-screen min-h-screen"
 	>
 		<Hero />
 	</div>
