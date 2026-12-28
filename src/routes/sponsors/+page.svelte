@@ -4,7 +4,7 @@
     <!-- Navigation bar -->
     <nav class="sponsors-nav">
         <a href="/">Home</a>
-        <a href="/#faq">FAQ</a>
+        <a href="/faq">FAQ</a>
         <a href="/sponsors">Sponsors</a>
         <a href="/#apply">Apply</a>
     </nav>
