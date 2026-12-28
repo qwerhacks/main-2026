@@ -37,7 +37,7 @@
         <a href="/">Home</a>
         <a href="/faq" aria-current="page">FAQ</a>
         <a href="/sponsors">Sponsors</a>
-        <a href="/#apply">Apply</a>
+        <a href="/apply">Apply</a>
     </nav>
 
     <!-- Parchment Title Banner -->
